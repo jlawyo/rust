@@ -4,18 +4,23 @@ version = "1.56.0"
 edition = "2024"
 
 [dependencies]
-tokio = { version = "1.54.0", features = ["full"] }
-axum = "0.8"
-serde = "1"
-json = "0.12"
-serde_derive = "1"
-serde_json = "1"
-axum-test = "21"
-utoipa-axum = "0.3"
-utoipa = "6"
-utoipa-scalar = { version = "0.4", features = ["axum"] }
-web-sys = { version = "0.3.107", features = ["HtmlInputElement"] }
-yew = { version = "0.23.0", features = ["csr"] }
+serde = "1.0.229"
+json = "0.12.4"
+serde_derive = "1.0.229"
+web-sys = { version = "0.3.107", features = ["HtmlInputElement", "Document", "Element", "Window"] }
+yew = { version = "0.23.0", features = ["csr", "serde"] }
 yew-router = "0.20.0"
+gloo-net = "0.8.0"
+wasm-bindgen = "0.2.130"
+wasm-bindgen-futures = "0.4.80"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tokio = { version = "1.54.1", features = ["full"] }
+axum = "0.8.9"
+serde_json = "1.0.154"
+axum-test = "21.1.0"
+utoipa-axum = "0.3.0"
+utoipa = "6.0.0"
+utoipa-scalar = { version = "0.4.0", features = ["axum"] }
 [lints.clippy]
 pedantic = "warn"
