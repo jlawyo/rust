@@ -11,7 +11,9 @@ categories = ["gui", "wasm", "web-programming"]
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 [dependencies]
-yew = { version = "0.23", features = ["csr"] }
-web-sys = { version = "0.3", features = ["HtmlInputElement"] }
+yew = { version = "0.23.0", features = ["csr", "serde"] }
+web-sys = { version = "0.3.107", features = ["HtmlInputElement"] }
+gloo-net = "0.8.0"
+serde = { version = "1.0.229", features = ["derive"] }
 [lints.clippy]
 pedantic = "warn"

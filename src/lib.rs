@@ -1,3 +1,5 @@
+#![cfg(not(target_arch = "wasm32"))]
+
 pub mod doc;
 use crate::doc::ApiDoc;
 use axum::Router;

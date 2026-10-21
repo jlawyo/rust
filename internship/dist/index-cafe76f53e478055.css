@@ -1,0 +1,36 @@
+@charset "UTF-8";
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(to bottom right, #444444, #009a5b);
+  font-size: 1.5rem;
+}
+
+main {
+  color: #fff6d5;
+  font-family: sans-serif;
+  text-align: center;
+}
+
+.logo {
+  height: 20em;
+}
+
+.heart:after {
+  content: "❤️";
+  font-size: 1.75em;
+}
+
+h1 + .subtitle {
+  display: block;
+  margin-top: -1em;
+}
+
+/*# sourceMappingURL=data:application/json;charset=utf-8,%7B%22version%22:3,%22sourceRoot%22:%22%22,%22sources%22:%5B%22../../index.scss%22%5D,%22names%22:%5B%5D,%22mappings%22:%22;AAAA;AAAA;EAEE;EACA;;;AAGF;EACE;EACA;EACA;EAEA;EACA;;;AAGF;EACE;EACA;EACA;;;AAGF;EACE;;;AAGF;EACE;EAEA;;;AAGF;EACE;EACA%22,%22file%22:%22index.css%22,%22sourcesContent%22:%5B%22html,%5Cr%5Cnbody%20%7B%5Cr%5Cn%20%20height:%20100%25;%5Cr%5Cn%20%20margin:%200;%5Cr%5Cn%7D%5Cr%5Cn%5Cr%5Cnbody%20%7B%5Cr%5Cn%20%20align-items:%20center;%5Cr%5Cn%20%20display:%20flex;%5Cr%5Cn%20%20justify-content:%20center;%5Cr%5Cn%5Cr%5Cn%20%20background:%20linear-gradient(to%20bottom%20right,%20%23444444,%20%23009a5b);%5Cr%5Cn%20%20font-size:%201.5rem;%5Cr%5Cn%7D%5Cr%5Cn%5Cr%5Cnmain%20%7B%5Cr%5Cn%20%20color:%20%23fff6d5;%5Cr%5Cn%20%20font-family:%20sans-serif;%5Cr%5Cn%20%20text-align:%20center;%5Cr%5Cn%7D%5Cr%5Cn%5Cr%5Cn.logo%20%7B%5Cr%5Cn%20%20height:%2020em;%5Cr%5Cn%7D%5Cr%5Cn%5Cr%5Cn.heart:after%20%7B%5Cr%5Cn%20%20content:%20%5C%22%E2%9D%A4%EF%B8%8F%5C%22;%5Cr%5Cn%5Cr%5Cn%20%20font-size:%201.75em;%5Cr%5Cn%7D%5Cr%5Cn%5Cr%5Cnh1%20+%20.subtitle%20%7B%5Cr%5Cn%20%20display:%20block;%5Cr%5Cn%20%20margin-top:%20-1em;%5Cr%5Cn%7D%5Cr%5Cn%22%5D%7D */
