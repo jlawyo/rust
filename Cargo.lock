@@ -1223,7 +1223,11 @@ checksum = "358938fd6df944c1e44bb328b60fb275f13c804aac47ba26a1165d45a3f87756"
 dependencies = [
  "proc-macro2",
  "quote",
+<<<<<<< HEAD
  "syn 3.0.10",
+=======
+ "syn 3.0.9",
+>>>>>>> c421e35 (Add Yew, Trunk, web.sys to set up usage of HTML services)
 ]
 
 [[package]]
