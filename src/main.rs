@@ -1,6 +1,20 @@
 #![warn(clippy::pedantic)]
+<<<<<<< HEAD
 
 #[cfg(not(target_arch = "wasm32"))]
+=======
+mod yew;
+use axum::serve;
+use config::{Config, Environment};
+use hello_cargo::app_with_file_dir;
+use std::path::Path;
+use config::{Config, Environment};
+use hello_cargo::app_with_file_dir;
+use std::path::Path;
+use utoipa_scalar::{Scalar, Servable};
+
+
+>>>>>>> 8f455fc (Host and Port configuration)
 #[tokio::main]
 async fn main() {
     use axum::serve;
@@ -8,15 +22,42 @@ async fn main() {
     use std::net::SocketAddr;
     use utoipa_scalar::{Scalar, Servable};
 
+<<<<<<< HEAD
     let (app, doc): (axum::Router, utoipa::openapi::OpenApi) = app();
     let addr = SocketAddr::from(([127, 0, 0, 1], 3000));
     println!("Listening on {addr}");
     let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
+=======
+    let settings = Config::builder()
+        .set_default("host", "127.0.0.1")
+        .unwrap()
+        .set_default("port", 3000)
+        .unwrap()
+        .set_default("file_dir", "files")
+        .unwrap()
+        .add_source(
+            Environment::default()
+                .try_parsing(true)
+                .convert_case(config::Case::Lower),
+        )
+        .build()
+        .unwrap();
+    let host = settings.get_string("host").unwrap();
+    let port = settings.get::<u16>("port").unwrap();
+    let file_dir = settings.get_string("file_dir").unwrap();
+
+    let listener = tokio::net::TcpListener::bind((host.as_str(), port))
+        .await
+        .unwrap();
+    println!("Listening on {}", listener.local_addr().unwrap());
+    let (app, doc) = app_with_file_dir(file_dir);
+>>>>>>> 8f455fc (Host and Port configuration)
     let app = app.merge(Scalar::with_url("/docs", doc));
     println!("API is on http://localhost:3000/docs");
     serve(listener, app).await.unwrap();
 }
 
+<<<<<<< HEAD
 #[cfg(target_arch = "wasm32")]
 pub mod wasm {
 
@@ -76,3 +117,5 @@ pub mod wasm {
         }
     }
 }
+=======
+>>>>>>> 8f455fc (Host and Port configuration)
