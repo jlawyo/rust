@@ -1,8 +1,4 @@
 #![warn(clippy::pedantic)]
-<<<<<<< HEAD
-
-#[cfg(not(target_arch = "wasm32"))]
-=======
 mod yew;
 use axum::serve;
 use config::{Config, Environment};
