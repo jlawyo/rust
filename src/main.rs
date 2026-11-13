@@ -8,9 +8,6 @@ use axum::serve;
 use config::{Config, Environment};
 use hello_cargo::app_with_file_dir;
 use std::path::Path;
-use config::{Config, Environment};
-use hello_cargo::app_with_file_dir;
-use std::path::Path;
 use utoipa_scalar::{Scalar, Servable};
 
 
@@ -53,8 +50,10 @@ async fn main() {
     let (app, doc) = app_with_file_dir(file_dir);
 >>>>>>> 8f455fc (Host and Port configuration)
     let app = app.merge(Scalar::with_url("/docs", doc));
-    println!("API is on http://localhost:3000/docs");
-    serve(listener, app).await.unwrap();
+    let listener = tokio::net::TcpListener::bind((settings.host.as_str(), settings.port)).await?;
+    println!("Listening on {}", listener.local_addr()?);
+    serve(listener, app).await?;
+    Ok(())
 }
 
 <<<<<<< HEAD
