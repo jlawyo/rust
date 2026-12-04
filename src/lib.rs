@@ -16,20 +16,22 @@ pub fn app_with_file_dir(
     let (router, openapi) = OpenApiRouter::with_openapi(ApiDoc::openapi())
         .routes(routes!(endpoints::hello_world))
         .routes(routes!(endpoints::echo_text))
+        .routes(routes!(endpoints::get_file))
+        .routes(routes!(endpoints::put_file))
         .split_for_parts();
-
-    (router.merge(endpoints::file_router(file_dir)), openapi)
+    (
+        router.with_state(endpoints::FileStore::new(file_dir)),
+        openapi,
+    )
 }
 
 pub mod endpoints {
     use axum::Json;
     use axum::{
-        Router,
         body::Bytes,
         extract::Query,
         extract::{Path as AxumPath, State},
         http::{StatusCode, header},
-        routing::get,
     };
     use serde_derive::{Deserialize, Serialize};
     use serde_json::json;
@@ -74,12 +76,21 @@ pub mod endpoints {
         directory: PathBuf,
     }
 
-    pub fn file_router(directory: impl Into<PathBuf>) -> Router {
-        Router::new()
-            .route("/file/{filename}", get(get_file).put(put_file))
-            .with_state(FileStore {
+    impl FileStore {
+        pub fn new(directory: impl Into<PathBuf>) -> Self {
+            Self {
                 directory: directory.into(),
-            })
+            }
+        }
+    }
+
+    pub fn file_router(directory: PathBuf) -> axum::Router {
+        axum::Router::new()
+            .route(
+                "/file/{filename}",
+                axum::routing::get(get_file).put(put_file),
+            )
+            .with_state(FileStore::new(directory))
     }
 
     ///# Errors
@@ -101,6 +112,19 @@ pub mod endpoints {
     /// Returns `StatusCode::INTERNAL_SERVER_ERROR` if the file cannot be created or written to.
     /// Returns `StatusCode::BAD_REQUEST` if the filename is invalid (contains slashes or backslashes, or is not a normal component)
     /// Returns `StatusCode::NOT_FOUND` if the file does not exist when trying to read it.
+    #[utoipa::path(put, path = "/file/{filename}", 
+            tag = "File",
+            summary = "Put File Contents",
+            params(("filename" = String, Path, description = "Name of the file to retrieve")),
+            description = "Stores the contents of the specified file. Creates the file if it does not exist.",
+            responses(
+                (status = 200, description = "File contents stored successfully", content_type = "application/text"),
+                (status = 400, description = "Bad Request - Invalid filename"),
+                (status = 404, description = "Not Found - File does not exist"),
+                (status = 500, description = "Internal Server Error - Unable to write file"),
+           )
+    )]
+
     pub async fn put_file(
         State(store): State<FileStore>,
         AxumPath(filename): AxumPath<String>,
@@ -121,6 +145,18 @@ pub mod endpoints {
     /// Returns `StatusCode::INTERNAL_SERVER_ERROR` if the file cannot be read.
     /// Returns `StatusCode::BAD_REQUEST` if the filename is invalid (contains slashes or backslashes, or is not a normal component).
     /// Returns `StatusCode::NOT_FOUND` if the file does not exist when trying to read it.
+    #[utoipa::path(get, path = "/file/{filename}", 
+            tag = "File",
+            summary = "Get File Contents",
+            params(("filename" = String, Path, description = "Name of the file to retrieve")),
+            description = "Retrieves the contents of the specified file. Returns 404 if the file does not exist.",
+            responses(
+                (status = 200, description = "File contents retrieved successfully", content_type = "application/text"),
+                (status = 400, description = "Bad Request - Invalid filename"),
+                (status = 404, description = "Not Found - File does not exist"),
+                (status = 500, description = "Internal Server Error - Unable to read file"),
+           )
+    )]
     pub async fn get_file(
         State(store): State<FileStore>,
         AxumPath(filename): AxumPath<String>,
