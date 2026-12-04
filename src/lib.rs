@@ -13,14 +13,14 @@ pub fn app() -> (Router, utoipa::openapi::OpenApi) {
 pub fn app_with_file_dir(
     file_dir: impl Into<std::path::PathBuf>,
 ) -> (Router, utoipa::openapi::OpenApi) {
-    let (router, openapi) = let (router, openapi) = OpenApiRouter::with_openapi(ApiDoc::openapi())
+    let (router, openapi) = OpenApiRouter::with_openapi(ApiDoc::openapi())
         .routes(routes!(endpoints::hello_world))
         .routes(routes!(endpoints::echo_text))
         .routes(routes!(endpoints::get_file))
         .routes(routes!(endpoints::put_file))
         .split_for_parts();
     (
-        router.with_state(endpoints::FileStore::new("files")),
+        router.with_state(endpoints::FileStore::new(file_dir)),
         openapi,
     )
 }
@@ -86,7 +86,10 @@ pub mod endpoints {
 
     pub fn file_router(directory: PathBuf) -> axum::Router {
         axum::Router::new()
-            .route("/file/{filename}", axum::routing::get(get_file).put(put_file))
+            .route(
+                "/file/{filename}",
+                axum::routing::get(get_file).put(put_file),
+            )
             .with_state(FileStore::new(directory))
     }
 

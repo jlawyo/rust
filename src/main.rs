@@ -1,30 +1,16 @@
 #![warn(clippy::pedantic)]
-<<<<<<< HEAD
 
 #[cfg(not(target_arch = "wasm32"))]
-=======
-mod yew;
-use axum::serve;
 use config::{Config, Environment};
+#[cfg(not(target_arch = "wasm32"))]
 use hello_cargo::app_with_file_dir;
-use std::path::Path;
-use utoipa_scalar::{Scalar, Servable};
 
-
->>>>>>> 8f455fc (Host and Port configuration)
+#[cfg(not(target_arch = "wasm32"))]
 #[tokio::main]
-async fn main() {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     use axum::serve;
-    use hello_cargo::app;
-    use std::net::SocketAddr;
     use utoipa_scalar::{Scalar, Servable};
 
-<<<<<<< HEAD
-    let (app, doc): (axum::Router, utoipa::openapi::OpenApi) = app();
-    let addr = SocketAddr::from(([127, 0, 0, 1], 3000));
-    println!("Listening on {addr}");
-    let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
-=======
     let settings = Config::builder()
         .set_default("host", "127.0.0.1")
         .unwrap()
@@ -42,25 +28,19 @@ async fn main() {
     let host = settings.get_string("host").unwrap();
     let port = settings.get::<u16>("port").unwrap();
     let file_dir = settings.get_string("file_dir").unwrap();
-
-    let listener = tokio::net::TcpListener::bind((host.as_str(), port))
-        .await
-        .unwrap();
-    println!("Listening on {}", listener.local_addr().unwrap());
     let (app, doc) = app_with_file_dir(file_dir);
->>>>>>> 8f455fc (Host and Port configuration)
     let app = app.merge(Scalar::with_url("/docs", doc));
-    let listener = tokio::net::TcpListener::bind((settings.host.as_str(), settings.port)).await?;
+    let listener: tokio::net::TcpListener =
+        tokio::net::TcpListener::bind((host.as_str(), port)).await?;
     println!("Listening on {}", listener.local_addr()?);
     serve(listener, app).await?;
     Ok(())
 }
 
-<<<<<<< HEAD
 #[cfg(target_arch = "wasm32")]
 pub mod wasm {
 
-    fn main() {
+    pub fn start_app() {
         let document = web_sys::window().unwrap().document().unwrap();
         let root = document.get_element_by_id("app").unwrap();
         yew::Renderer::<App>::with_root(root).render();
@@ -116,5 +96,8 @@ pub mod wasm {
         }
     }
 }
-=======
->>>>>>> 8f455fc (Host and Port configuration)
+
+#[cfg(target_arch = "wasm32")]
+fn main() {
+    wasm::start_app();
+}
