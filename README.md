@@ -10,8 +10,9 @@ This project demonstrates the basics of a Rust web app:
 - routing and request handling with Axum
 - JSON responses using `serde_json`
 - a simple integration-style test for the API
+- two basic Yew html site
 
-The application currently listens on port `3000` and responds with a JSON greeting payload.
+The application currently listens on ports `3000` and `8080` and responds with a JSON greeting payload.
 
 ## Features
 
@@ -19,6 +20,7 @@ The application currently listens on port `3000` and responds with a JSON greeti
 - `/echo` endpoint
 - `/hello` endpoint
 - `PUT` and `GET /file/{filename}` store and retrieve text files
+- minor yew frontends
 
 ## Usage
 
@@ -62,6 +64,43 @@ curl http://127.0.0.1:3000/file/file.txt
 ```
 
 Sending another `PUT` to the same URL replaces the file's contents.
+
+## Main HTML Site
+
+Start server and frontend
+
+```bash
+cargo run
+trunk serve
+```
+
+Once both are running open up `http://127.0.0.1:8080/` and input requests
+
+##Secondary site
+
+Move to site directory:
+
+```bash
+cd internship
+```
+
+Run frontend:
+
+```bash
+trunk serve
+```
+
+Open frontend at `http://127.0.0.1:8080/` and use the text input
+
+## API docs
+
+Start server:
+
+```bash
+cargo run
+```
+
+Open API Docs at `http://localhost:3000/docs`
 
 ## Project Status
 
